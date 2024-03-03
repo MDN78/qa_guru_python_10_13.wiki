@@ -16,18 +16,19 @@ Allure notifications - это библиотека, позволяющая вы�
 Languages: 🇬🇧 🇫🇷 🇷🇺 🇺🇦 🇧🇾 🇨🇳
 
 Содержание
-[Принцип работы](https://github.com/qa-guru/allure-notifications#%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF)
-[Как выглядят оповещения](https://github.com/qa-guru/allure-notifications#%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B)
-[Как использовать в своем проекте:](https://github.com/qa-guru/allure-notifications#%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0)
-[для запуска локально](https://github.com/qa-guru/allure-notifications#%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE)
-[для запуска из Jenkins](https://github.com/qa-guru/allure-notifications#Jenkins)
-[Особенности заполнения файла config.json в зависимости от выбранного мессенджера](https://github.com/qa-guru/allure-notifications#config)
-Принцип работы
+[Принцип работы](https://github.com/qa-guru/allure-notifications#%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF)  
+[Как выглядят оповещения](https://github.com/qa-guru/allure-notifications#%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B)  
+[Как использовать в своем проекте:](https://github.com/qa-guru/allure-notifications#%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0)  
+[для запуска локально](https://github.com/qa-guru/allure-notifications#%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE)  
+[для запуска из Jenkins](https://github.com/qa-guru/allure-notifications#Jenkins)  
+[Особенности заполнения файла config.json в зависимости от выбранного мессенджера](https://github.com/qa-guru/allure-notifications#config)  
+Принцип работы  
 По итогам выполнения автотестов генерируется файл summary.json в папке allure-report/widgets. Этот файл содержит общую статистику о результатах прохождения тестов, на основании которой как раз и формируется уведомление, которое отправляет бот (отрисовывается диаграмма и добавляется соответствующий текст).
 
 image
 Пример файла summary.json
 
+```python
 {
   "reportName" : "Allure Report",
   "testRuns" : [ ],
@@ -48,16 +49,20 @@ image
     "sumDuration" : 150125
   }
 }
-Как выглядят оповещения
-Пример оповещения в Telegram
+```
+
+Как выглядят оповещения  
+Пример оповещения в Telegram  
 
 image
-Как использовать в своем проекте
-Для запуска локально
-Для локальной отладки нужно установить java (для запуска в Jenkins она не понадобится)
-Создать в корне проекта папку notifications.
-[Скачать](https://github.com/qa-guru/allure-notifications/releases) актуальную версию файла allure-notifications-version.jar, и разместить его в папке notifications в своем проекте.
-В папке notifications создать файл config.json со следующей структурой (оставить раздел base и тот мессенджер, на который требуется отправлять оповещения):
+Как использовать в своем проекте  
+Для запуска локально  
+Для локальной отладки нужно установить java (для запуска в Jenkins она не понадобится)  
+Создать в корне проекта папку *notifications*.  
+[Скачать](https://github.com/qa-guru/allure-notifications/releases)   
+актуальную версию файла `allure-notifications-version.jar`, и разместить его в папке `notifications` в своем проекте.  
+В папке `notifications` создать файл `config.json` со следующей структурой (оставить раздел base и тот мессенджер, на который требуется отправлять оповещения):  
+```python
 {
   "base": {
     "logo": "",
@@ -121,7 +126,8 @@ image
     "password": ""
   }
 }
-Блок proxy используется если нужно указать дополнительную конфигурацию proxy.
+```
+Блок proxy используется если нужно указать дополнительную конфигурацию proxy.  
 
 
 Заполнить в файле config.json блок base:
