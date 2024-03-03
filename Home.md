@@ -175,14 +175,13 @@ java "-DconfigFile=notifications/config.json" -jar notifications/allure-notifica
 Заполнить следующим образом:  
 ![](https://github.com/MDN78/qa_guru_python_10_13/blob/jenkins_new_options/asset/step_2.PNG)
 
-image image
 Примечание:
 
 Общая информация о заполнении блока base описана [в этом разделе](https://github.com/qa-guru/allure-notifications#Base)  
 В следующих параметрах в качестве значений указываем переменные: "project": "${JOB_BASE_NAME}" и "reportLink": "${BUILD_URL}". При формировании уведомления в данных полях будут указаны название JOB и ссылка на BUILD в Jenkins.
 Особенности заполнения файла config.json в зависимости от выбранного мессенджера описаны [в этом разделе](https://github.com/qa-guru/allure-notifications#config)
 В разделе Послесборочные операции нажать кнопку Добавить шаг после собрки, в появившемся меню выбрать Post build task
-image
+
 
 В поле Script указываем следующее:
 ```
@@ -192,6 +191,7 @@ if [ ! -f "$FILE" ]; then
    wget https://github.com/qa-guru/allure-notifications/releases/download/4.2.1/allure-notifications-4.2.1.jar
 fi
 ```
+![](https://github.com/MDN78/qa_guru_python_10_13/blob/jenkins_new_options/asset/step_3.PNG)  
 Примечание: В этом скрипте мы переходим на папку выше, если там нет jar файла, то скачиваем его. Необходимо указать [актуальную версию файла jar](https://github.com/qa-guru/allure-notifications/releases)
 
 Нажимаем Add another task и во втором поле Script указываем следующее:
