@@ -184,14 +184,17 @@ image image
 image
 
 В поле Script указываем следующее:
+```
 cd ..
 FILE=allure-notifications-4.2.1.jar
 if [ ! -f "$FILE" ]; then
    wget https://github.com/qa-guru/allure-notifications/releases/download/4.2.1/allure-notifications-4.2.1.jar
 fi
+```
 Примечание: В этом скрипте мы переходим на папку выше, если там нет jar файла, то скачиваем его. Необходимо указать [актуальную версию файла jar](https://github.com/qa-guru/allure-notifications/releases)
 
 Нажимаем Add another task и во втором поле Script указываем следующее:
+
 ```
 java "-DconfigFile=notifications/config.json" -jar ../allure-notifications-4.2.1.jar
 ```
