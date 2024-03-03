@@ -171,8 +171,9 @@ java "-DconfigFile=notifications/config.json" -jar notifications/allure-notifica
 Для запуска из Jenkins  
 Перейти в настройки сборки в Jenkins  
 В разделе Сборка нажать кнопку Добавить шаг собрки, в появившемся меню выбрать `Create/Update Text File`  
-image
+
 Заполнить следующим образом:  
+![](https://github.com/MDN78/qa_guru_python_10_13/blob/jenkins_new_options/asset/step_2.PNG)
 
 image image
 Примечание:
