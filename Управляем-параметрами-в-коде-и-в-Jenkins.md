@@ -34,9 +34,9 @@ String browser = System.getProperty("browser", "chrome");
 String version = System.getProperty("version", "101");
 String windowSize = System.getProperty("windowSize", "1920x1080");
 ```  
-Как это использовать для запуска тестов
-Сперва необходимо добавить в Gradle-файл следующую строчку. Без нее параметры из командной строки не будут передаваться в скрипт сборки.
-
+## Как это использовать для запуска тестов
+Сперва необходимо добавить в Gradle-файл следующую строчку. Без нее параметры из командной строки не будут передаваться в скрипт сборки.  
+```python
 tasks.withType(Test) {
     systemProperties(System.getProperties())
 
@@ -45,6 +45,7 @@ tasks.withType(Test) {
     ...
     ...
 }
+```  
 Запускается сборка в терминале с помощью следующей команды:
 
 gradle clean <testTag>
