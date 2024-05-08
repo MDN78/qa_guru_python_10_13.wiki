@@ -14,6 +14,7 @@ System.setProperty("browser", "safari");
 
 Метод getProperty() позволяет получать значения ключей. В качестве параметра необходимо передать имя ключа.
 
+```python
 // Задаем значение
 System.setProperty("browser", "safari");
 
@@ -21,14 +22,18 @@ System.setProperty("browser", "safari");
 String browser = System.getProperty("browser");
 // Печатаем в консоль значение переменной
 System.out.println(browser); // В консоль выйдет: safari
+```  
 Помимо этого, можно задать значение по умолчанию. Если никто не задал значение для ключа, то система возьмет дефолтный параметр.
 
+```python
 String browser = System.getProperty("browser", "chrome");
-Таким образом можно задавать не только браузер, но и другие необходимые параметры тестов.
-
+```  
+Таким образом можно задавать не только браузер, но и другие необходимые параметры тестов.  
+```python
 String browser = System.getProperty("browser", "chrome");
 String version = System.getProperty("version", "101");
 String windowSize = System.getProperty("windowSize", "1920x1080");
+```  
 Как это использовать для запуска тестов
 Сперва необходимо добавить в Gradle-файл следующую строчку. Без нее параметры из командной строки не будут передаваться в скрипт сборки.
 
